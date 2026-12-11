@@ -10,7 +10,7 @@
     "dev:api": "npm --prefix api run dev",
     "dev:web": "npm --prefix frontend run dev",
     "build": "npm --prefix api run build && npm --prefix frontend run build",
-    "typecheck": "npm --prefix api exec tsc -- --noEmit && npm --prefix frontend exec tsc -- -b --noEmit",
+    "typecheck": "npm --prefix api exec -- tsc -p api --noEmit && npm --prefix frontend exec -- tsc -b frontend --noEmit",
     "lint": "npm --prefix frontend run lint",
     "setup": "npm install && npm --prefix api install && npm --prefix frontend install"
   },

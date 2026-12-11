@@ -1,4 +1,4 @@
-name: Docker Image CI
+name: CI
 
 on:
   push:
@@ -6,13 +6,42 @@ on:
   pull_request:
     branches: [ "main" ]
 
+permissions:
+  contents: read
+
 jobs:
-
-  build:
-
+  checks:
     runs-on: ubuntu-latest
-
     steps:
-    - uses: actions/checkout@v4
-    - name: Build the Docker image
-      run: docker build . --file Dockerfile --tag my-image-name:$(date +%s)
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            api/package-lock.json
+            frontend/package-lock.json
+      - name: Install
+        run: |
+          npm ci
+          npm --prefix api ci
+          npm --prefix frontend ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - name: Check scripts
+        working-directory: api
+        run: |
+          # Throwaway secret: rag.check needs every key env.ts requires, but no Ollama or Qdrant without --live.
+          sed 's/^JWT_SECRET=.*/JWT_SECRET=ci-throwaway/' .env.example > .env
+          npx tsx src/features/schema/schema.check.ts
+          npx tsx --env-file=.env src/features/RAG/rag.check.ts
+
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build API image
+        run: docker build -f api/Dockerfile .
+      - name: Build frontend image
+        run: docker build -f frontend/Dockerfile --build-arg VITE_API_URL=/api .
