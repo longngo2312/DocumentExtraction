@@ -153,7 +153,7 @@ frontend/   React 19 + MUI + Zustand, built with Vite
 docs/       Design notes for each build phase, plus the architecture PDF
 ```
 
-The design notes in [docs/](docs/) explain why things work the way they do. Start with [Document Extraction Architecture Design.pdf](docs/Document%20Extraction%20Architecture%20Design.pdf), then [phase6-rag-query-agent.md](docs/phase6-rag-query-agent.md) for search and chat.
+The design notes in [docs/](docs/) explain why things work the way they do. Start with [Document Extraction Architecture Design.pdf](docs/Document%20Extraction%20Architecture%20Design.pdf), then [phase6-rag-query-agent.md](docs/phase6-rag-query-agent.md) for search and chat. For a visual overview, see [architecture-diagrams.md](docs/architecture-diagrams.md).
 
 ## Author
 

@@ -46,7 +46,7 @@
     "url": "git+https://github.com/longngo2312/LongMentorshipSummer2026CPI.git"
   },
   "author": "Jack Ngo",
-  "license": "ISC",
+  "license": "Apache-2.0",
   "bugs": {
     "url": "https://github.com/longngo2312/LongMentorshipSummer2026CPI/issues"
   },
